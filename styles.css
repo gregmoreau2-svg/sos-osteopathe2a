@@ -328,12 +328,40 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
   }
 }
 
-/* Desktop about grid */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
+/* About section - mobile first */
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.about-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.about-text h2 {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 769px) {
+  .about-section {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+  }
+  .about-img {
+    flex: 1;
+    max-height: 400px;
+  }
+  .about-text {
+    flex: 1;
+  }
+  .about-text h2 {
+    text-align: left;
+  }
 }
 
 .desktop-rdv {
