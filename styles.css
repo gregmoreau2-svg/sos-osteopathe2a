@@ -48,6 +48,16 @@ nav {
   align-items: center;
   height: 52px;
   font-size: 14px;
+  position: relative;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 101;
 }
 
 .logo {
@@ -242,16 +252,17 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
   }
 
   .menu-toggle {
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     justify-content: center;
     gap: 5px;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0;
+    padding: 4px;
+    z-index: 101;
   }
   .menu-toggle span {
     display: block;
@@ -281,21 +292,42 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
     text-align: center;
   }
 
-  /* About grid on qui-sommes-nous */
-  .about-grid {
+/* About grid base (desktop) */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Stronger mobile override */
+@media (max-width: 768px) {
+  .about-grid,
+  .about-grid[style] {
     display: grid !important;
     grid-template-columns: 1fr !important;
-    gap: 24px !important;
+    gap: 32px !important;
+    align-items: start !important;
+  }
+  .about-grid > * {
+    width: 100% !important;
+    max-width: 100% !important;
   }
   .about-grid img {
     order: -1;
-    max-height: 240px;
+    max-height: 280px;
     object-fit: cover;
-    width: 100%;
+    width: 100% !important;
+    border-radius: 16px;
   }
   .about-grid h2 {
     text-align: center !important;
+    margin-bottom: 16px;
   }
+  .about-grid p {
+    text-align: left;
+  }
+}
 
   /* Contact bar stacks nicely */
   .contact-bar {
@@ -319,10 +351,21 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
   }
 }
 
-/* Desktop: hide menu toggle */
-.menu-toggle {
-  display: none;
+/* Desktop RDV */
+.desktop-rdv {
+  display: inline-block;
 }
 .mobile-rdv {
   display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-rdv {
+    display: none !important;
+  }
+  .mobile-rdv {
+    display: block !important;
+    margin: 12px 24px 0;
+    text-align: center;
+  }
 }
