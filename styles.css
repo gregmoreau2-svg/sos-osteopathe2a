@@ -1,0 +1,196 @@
+/* Premium Apple-inspired styles for SOS Ostéopathe 2A */
+:root {
+  --bg: #f5f5f7;
+  --text: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --accent: #3d6b4f; /* Sage green for osteopathy/healing */
+  --accent-light: #5a9a72;
+  --white: #ffffff;
+  --border: #d2d2d7;
+  --shadow: 0 4px 24px rgba(0,0,0,0.06);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-light); }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header {
+  background: rgba(245,245,247,0.8);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 52px;
+  font-size: 14px;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+nav a { color: var(--text); font-weight: 400; }
+nav a:hover { color: var(--accent); }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white !important;
+  padding: 12px 24px;
+  border-radius: 980px;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+.btn:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent);
+}
+
+/* Hero */
+.hero {
+  padding: 120px 0 80px;
+  text-align: center;
+  background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+}
+.hero h1 {
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+.hero p {
+  font-size: 21px;
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin: 0 auto 32px;
+}
+.hero img {
+  width: 100%;
+  max-width: 1000px;
+  border-radius: var(--radius);
+  margin-top: 48px;
+  box-shadow: var(--shadow);
+}
+
+/* Sections */
+section { padding: 100px 0; }
+h2 {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+h3 { font-size: 24px; font-weight: 600; margin-bottom: 12px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-4px); }
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* Contact bar */
+.contact-bar {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 24px;
+  box-shadow: var(--shadow);
+  margin: 48px 0;
+  text-align: center;
+}
+.contact-item h4 { font-size: 14px; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.contact-item p { font-size: 18px; font-weight: 500; }
+
+footer {
+  background: #1d1d1f;
+  color: #f5f5f7;
+  padding: 48px 0 32px;
+  font-size: 14px;
+}
+footer a { color: #a1a1a6; }
+footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+
+/* FAQ */
+.faq-item {
+  background: var(--white);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.faq-item summary {
+  padding: 20px 24px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item p { padding: 0 24px 20px; color: var(--text-secondary); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 40px; }
+  .hero p { font-size: 18px; }
+  nav ul { display: none; } /* Simple mobile: hide for now or add menu later */
+  section { padding: 60px 0; }
+  h2 { font-size: 32px; }
+}
