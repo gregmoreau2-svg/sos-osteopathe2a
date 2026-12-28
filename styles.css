@@ -282,7 +282,6 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
     transform: rotate(-45deg) translate(5px, -5px);
   }
 
-  /* Hide desktop RDV button on very small screens if needed, or keep it */
   nav .btn {
     display: none;
   }
@@ -292,44 +291,22 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
     text-align: center;
   }
 
-/* About grid base (desktop) */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-/* Stronger mobile override */
-@media (max-width: 768px) {
-  .about-grid,
-  .about-grid[style] {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 32px !important;
-    align-items: start !important;
-  }
-  .about-grid > * {
-    width: 100% !important;
-    max-width: 100% !important;
+  .about-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
   }
   .about-grid img {
     order: -1;
-    max-height: 280px;
-    object-fit: cover;
     width: 100% !important;
+    max-height: 260px;
+    object-fit: cover;
     border-radius: 16px;
   }
   .about-grid h2 {
     text-align: center !important;
-    margin-bottom: 16px;
   }
-  .about-grid p {
-    text-align: left;
-  }
-}
 
-  /* Contact bar stacks nicely */
   .contact-bar {
     flex-direction: column;
     padding: 24px 16px;
@@ -351,7 +328,14 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
   }
 }
 
-/* Desktop RDV */
+/* Desktop about grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
 .desktop-rdv {
   display: inline-block;
 }
@@ -365,7 +349,5 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
   }
   .mobile-rdv {
     display: block !important;
-    margin: 12px 24px 0;
-    text-align: center;
   }
 }
